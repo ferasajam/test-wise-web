@@ -5,7 +5,8 @@ import { localizationMessages } from "@/lib/localizationMessages";
 export type Language = "de" | "en" | "ar";
 
 export const LANGUAGE_STORAGE_KEY = "quality1st-language";
-const DETECTION_STORAGE_KEY = "quality1st-country-detection-attempted";
+export const LANGUAGE_SOURCE_STORAGE_KEY = "quality1st-language-source";
+export const LEGACY_DETECTION_STORAGE_KEY = "quality1st-country-detection-attempted";
 const ARABIC_COUNTRIES = new Set([
   "DZ", "BH", "KM", "DJ", "EG", "IQ", "JO", "KW", "LB", "LY", "MR",
   "MA", "OM", "PS", "QA", "SA", "SO", "SD", "SY", "TN", "AE", "YE",
@@ -97,6 +98,8 @@ export const LanguageProvider = ({
     manuallySelected.current = true;
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
+      window.localStorage.setItem(LANGUAGE_SOURCE_STORAGE_KEY, "manual");
+      window.localStorage.removeItem(LEGACY_DETECTION_STORAGE_KEY);
     } catch (error) {
       console.warn("Could not save the selected language.", error);
     }
@@ -110,46 +113,65 @@ export const LanguageProvider = ({
 
     try {
       if (window.localStorage.getItem(LANGUAGE_STORAGE_KEY)) return;
-      if (window.localStorage.getItem(DETECTION_STORAGE_KEY)) return;
-      window.localStorage.setItem(DETECTION_STORAGE_KEY, "true");
     } catch (error) {
       console.warn("Could not access language preference storage; continuing with one-time country detection.", error);
     }
 
     detectionAttempted.current = true;
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 2500);
+    const timeout = window.setTimeout(() => controller.abort(), 4000);
 
-    fetch("/cdn-cgi/trace", { signal: controller.signal, cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`Country lookup returned ${response.status}.`);
-        const trace = await response.text();
-        const country = trace.match(/(?:^|\n)loc=([A-Z]{2})(?:\n|$)/)?.[1];
-        if (!country) throw new Error("The hosting provider did not return a country code.");
-        return languageForCountry(country);
-      })
+    const detectCountry = async (): Promise<string> => {
+      try {
+        const response = await fetch("/cdn-cgi/trace", { signal: controller.signal, cache: "no-store" });
+        if (response.ok) {
+          const trace = await response.text();
+          const country = trace.match(/(?:^|\n)loc=([A-Z]{2})(?:\n|$)/)?.[1];
+          if (country) return country;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") throw error;
+      }
+
+      const response = await fetch("https://api.country.is/", { signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error(`Country lookup returned ${response.status}.`);
+      const result: unknown = await response.json();
+      if (
+        !result ||
+        typeof result !== "object" ||
+        !("country" in result) ||
+        typeof result.country !== "string" ||
+        !/^[A-Za-z]{2}$/.test(result.country)
+      ) {
+        throw new Error("The country lookup service did not return a valid country code.");
+      }
+      return result.country;
+    };
+
+    detectCountry()
+      .then((country) => languageForCountry(country))
       .then((detectedLanguage) => {
         if (manuallySelected.current) return;
         try {
           if (window.localStorage.getItem(LANGUAGE_STORAGE_KEY)) return;
           window.localStorage.setItem(LANGUAGE_STORAGE_KEY, detectedLanguage);
+          window.localStorage.setItem(LANGUAGE_SOURCE_STORAGE_KEY, "detected");
+          window.localStorage.removeItem(LEGACY_DETECTION_STORAGE_KEY);
         } catch (error) {
           console.warn("Could not save the detected language preference.", error);
         }
         setLanguage(detectedLanguage);
-        const target = localizedPath(detectedLanguage, location.pathname) + location.search + location.hash;
-        if (detectedLanguage !== language) window.location.replace(target);
+        const target = localizedPath(detectedLanguage, window.location.pathname) + window.location.search + window.location.hash;
+        if (
+          detectedLanguage !== language ||
+          !getLanguageFromPath(window.location.pathname)
+        ) {
+          window.location.replace(target);
+        }
       })
       .catch((error: unknown) => {
         if (!(error instanceof DOMException && error.name === "AbortError")) {
           console.warn("Country-based language detection failed; using English.", error);
-        }
-        try {
-          if (!window.localStorage.getItem(LANGUAGE_STORAGE_KEY)) {
-            window.localStorage.setItem(LANGUAGE_STORAGE_KEY, "en");
-          }
-        } catch (storageError) {
-          console.warn("Could not save the English fallback language.", storageError);
         }
       })
       .finally(() => window.clearTimeout(timeout));
@@ -158,7 +180,7 @@ export const LanguageProvider = ({
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [detectInitialLanguage, language, location.hash, location.pathname, location.search]);
+  }, [detectInitialLanguage, language]);
 
   const value = useMemo<LanguageContextValue>(() => ({
     language,

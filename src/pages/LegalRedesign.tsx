@@ -92,7 +92,7 @@ const PrivacyPolicy = () => (
       </div>
     </LegalSection>
     <LegalSection title="5. Sprachwahl nach Region">
-      <p>Bei einem ersten Besuch kann die Website über den Hosting- oder CDN-Dienst einen Ländercode ermitteln, um eine passende Sprache vorzuschlagen. Dafür wird kein separater Geolokalisierungsanbieter eingesetzt. Die Sprachauswahl wird in Ihrem Browser gespeichert und bei einem erneuten Besuch nicht durch eine neue Standortabfrage ersetzt. Wenn kein Ländercode verfügbar ist, wird Englisch verwendet.</p>
+      <p>Wenn der Hosting- oder CDN-Dienst keinen Ländercode bereitstellt, wird beim ersten Besuch ohne gespeicherte Sprachwahl Ihre IP-Adresse an die country.is-API (api.country.is) übermittelt, um den Ländercode für die anfängliche Sprachauswahl zu ermitteln. Die API antwortet mit dem Land, nicht mit einem genauen Standort. Die Sprachauswahl wird in Ihrem Browser gespeichert und bei einem erneuten Besuch nicht durch eine neue Standortabfrage ersetzt. Wenn die Abfrage fehlschlägt, wird Englisch angezeigt, ohne diese vorläufige Auswahl als Ihre Präferenz zu speichern.</p>
     </LegalSection>
     <LegalSection title="6. Ihre Rechte">
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer personenbezogenen Daten. Wenden Sie sich dazu an die im Impressum genannte Adresse.</p>
