@@ -46,7 +46,7 @@ const entries: Array<[string, string, string]> = [
   ["Bestehende Produkte und Webauftritte.", "Digital products and websites in use.", "منتجات رقمية ومواقع إلكترونية قائمة."],
   ["Alle Projekte", "All projects", "جميع المشاريع"],
   ["Unternehmenswebsite", "Business website", "موقع شركة"],
-  ["Salonleistungen und Kontaktmöglichkeiten, die Kundinnen schnell auf dem Handy finden.", "A salon's services and contact details, easy to find on a phone.", "خدمات الصالون وطرق التواصل التي يسهل العثور عليها عبر الهاتف."],
+  ["Salonleistungen und Kontaktmöglichkeiten, die Kundinnen schnell auf dem Handy finden.", "A salon's services and contact details, easy to find on a phone.", "خدمات الصالون وطرق التواصل التي يسهل العثور عليها عبر الأنترنت."],
   ["Umzugsleistungen und Einsatzgebiet auf einen Blick, mit direktem Weg zur Anfrage.", "Moving services and service areas at a glance, with a direct route to an enquiry.", "خدمات النقل ومناطق التغطية بوضوح، مع طريقة مباشرة لإرسال الاستفسار."],
   ["Projekt öffnen", "Visit project", "افتح المشروع"],
   ["Ausgewählte eigene und betreute digitale Produkte. Wo keine belastbaren Projektergebnisse veröffentlicht sind, nennen wir bewusst keine Kennzahlen.", "Selected in-house and managed digital products. We do not publish figures where reliable project results are unavailable.", "مجموعة مختارة من المنتجات الرقمية التي طورناها أو نديرها. لا ننشر أرقاماً عندما لا تتوفر نتائج موثوقة للمشروع."],
