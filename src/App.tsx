@@ -3,10 +3,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import { useLanguage } from "@/lib/i18n";
 
 const Home = lazy(() => import("./pages/HomeEditorial"));
 const About = lazy(() => import("./pages/AboutEditorial"));
@@ -19,37 +20,39 @@ const NotFound = lazy(() => import("./pages/NotFoundRedesign"));
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+  const { t } = useLanguage();
+
+  return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <ScrollToTop />
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-1">
-            <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center" role="status"><span className="font-display text-sm font-semibold text-muted-foreground">Quality1st lädt...</span></div>}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/services/testautomatisierung" element={<Navigate to="/services/quality-engineering" replace />} />
-                <Route path="/services/:slug" element={<ServiceDetail />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/insights/*" element={<Navigate to="/services" replace />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/impressum" element={<Legal />} />
-                <Route path="/datenschutz" element={<Legal />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
+      <ScrollToTop />
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">
+          <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center" role="status"><span className="font-display text-sm font-semibold text-muted-foreground">{t("Quality1st lädt...")}</span></div>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/testautomatisierung" element={<Navigate to="/services/quality-engineering" replace />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/insights/*" element={<Navigate to="/services" replace />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/impressum" element={<Legal />} />
+              <Route path="/datenschutz" element={<Legal />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
     </TooltipProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;

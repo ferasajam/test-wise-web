@@ -2,6 +2,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import ContactForm from "@/components/ContactForm";
 import Seo, { getCanonicalUrl, getOrganizationStructuredData } from "@/components/Seo";
+import { Translate } from "@/lib/i18n";
 
 const ContactEditorial = () => (
   <>
@@ -15,6 +16,7 @@ const ContactEditorial = () => (
         { "@context": "https://schema.org", "@type": "ContactPage", name: "Kontakt | Quality1st", url: getCanonicalUrl("/contact"), inLanguage: "de-DE", mainEntity: { "@type": "Organization", name: "Quality1st", email: "info@quality-1st.de", telephone: "+49 170 5975430" } },
       ]}
     />
+    <Translate>
     <div className="bg-[#f5f6f3] text-[#172522]">
       <section className="border-b border-[#d9ded9] bg-white">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -41,10 +43,10 @@ const ContactEditorial = () => (
             <address className="mt-7 not-italic">
               <ul className="border-y border-[#cfd7d1]">
                 <li className="border-b border-[#d9ded9] py-4">
-                  <a href="mailto:info@quality-1st.de" className="flex min-h-11 items-center gap-3 text-sm font-medium text-[#24574b] hover:text-[#172522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]"><Mail aria-hidden="true" className="h-4 w-4" />info@quality-1st.de<ArrowRight aria-hidden="true" className="ml-auto h-4 w-4" /></a>
+                  <a href="mailto:info@quality-1st.de" className="flex min-h-11 items-center gap-3 text-sm font-medium text-[#24574b] hover:text-[#172522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]"><Mail aria-hidden="true" className="h-4 w-4" /><bdi dir="ltr">info@quality-1st.de</bdi><ArrowRight aria-hidden="true" className="ml-auto h-4 w-4" /></a>
                 </li>
                 <li className="border-b border-[#d9ded9] py-4">
-                  <a href="tel:+491705975430" className="flex min-h-11 items-center gap-3 text-sm font-medium text-[#24574b] hover:text-[#172522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]"><Phone aria-hidden="true" className="h-4 w-4" />+49 (0) 170 5975430<ArrowRight aria-hidden="true" className="ml-auto h-4 w-4" /></a>
+                  <a href="tel:+491705975430" className="flex min-h-11 items-center gap-3 text-sm font-medium text-[#24574b] hover:text-[#172522] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]"><Phone aria-hidden="true" className="h-4 w-4" /><bdi dir="ltr">+49 (0) 170 5975430</bdi><ArrowRight aria-hidden="true" className="ml-auto h-4 w-4" /></a>
                 </li>
                 <li className="flex min-h-14 items-center gap-3 py-4 text-sm text-[#53645d]"><MapPin aria-hidden="true" className="h-4 w-4 text-[#376457]" />Münster, Deutschland</li>
               </ul>
@@ -54,6 +56,7 @@ const ContactEditorial = () => (
         </div>
       </section>
     </div>
+    </Translate>
   </>
 );
 

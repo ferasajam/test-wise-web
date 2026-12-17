@@ -1,6 +1,7 @@
 import { ArrowUpRight, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { services } from "@/lib/serviceCatalog";
+import { Translate } from "@/lib/i18n";
 
 const navigation = [
   ["Start", "/"],
@@ -11,6 +12,7 @@ const navigation = [
 ] as const;
 
 const Footer = () => (
+  <Translate>
   <footer className="border-t border-[#d9ded9] bg-white text-[#172522]">
     <div className="site-container pt-12 sm:pt-16">
       <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1fr] lg:gap-8">
@@ -68,13 +70,13 @@ const Footer = () => (
             <li>
               <a href="mailto:info@quality-1st.de" className="flex items-start gap-3 text-[#5b6964] transition-colors hover:text-[#24574b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]">
                 <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>info@quality-1st.de</span>
+                <span dir="ltr">info@quality-1st.de</span>
               </a>
             </li>
             <li>
               <a href="tel:+491705975430" className="flex items-start gap-3 text-[#5b6964] transition-colors hover:text-[#24574b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336]">
                 <Phone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>+49 (0) 170 5975430</span>
+                <span dir="ltr">+49 (0) 170 5975430</span>
               </a>
             </li>
           </ul>
@@ -94,6 +96,7 @@ const Footer = () => (
       </div>
     </div>
   </footer>
+  </Translate>
 );
 
 export default Footer;

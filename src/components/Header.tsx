@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, ShieldCheck, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { isLanguage, Translate, useLanguage } from "@/lib/i18n";
 
 const navItems = [
   { name: "Start", path: "/" },
@@ -13,6 +14,7 @@ const navItems = [
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { language, selectLanguage, t } = useLanguage();
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -30,8 +32,27 @@ const Header = () => {
   }, [isMenuOpen]);
 
   const isActive = (path: string) => path === "/" ? location.pathname === path : location.pathname === path || location.pathname.startsWith(`${path}/`);
+  const languageSelector = (id: string) => (
+    <label className="inline-flex min-h-10 items-center border border-[#cad7d0] px-2 text-xs font-semibold text-[#172522] focus-within:ring-2 focus-within:ring-[#b25336]">
+      <span className="sr-only">{t("Sprache auswählen")}</span>
+      <select
+        id={id}
+        aria-label={t("Sprache auswählen")}
+        value={language}
+        onChange={(event) => {
+          if (isLanguage(event.target.value)) selectLanguage(event.target.value);
+        }}
+        className="min-h-9 cursor-pointer bg-transparent px-1 focus-visible:outline-none"
+      >
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </label>
+  );
 
   return (
+    <Translate>
     <header className="sticky top-0 z-50 border-b border-[#d9ded9] bg-white/95">
       <div className="site-container">
         <div className="flex min-h-[4.25rem] items-center justify-between gap-3">
@@ -61,6 +82,7 @@ const Header = () => {
           </nav>
 
           <div className="flex items-center gap-2">
+            <div className="hidden sm:block">{languageSelector("desktop-language")}</div>
             <Link to="/contact" className="hidden min-h-10 items-center bg-[#173f36] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#24574b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b25336] lg:inline-flex">Unverbindlich anfragen</Link>
             <button
               type="button"
@@ -118,15 +140,17 @@ const Header = () => {
               ))}
             </nav>
             <div className="mt-auto pt-8">
+              <div className="mb-4 sm:hidden">{languageSelector("mobile-language")}</div>
               <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="flex h-12 w-full items-center justify-center gap-2 bg-[#173f36] text-sm font-semibold text-white hover:bg-[#24574b]">
                 Unverbindlich anfragen <ArrowRight aria-hidden="true" />
               </Link>
-              <p className="mt-4 text-center text-xs text-[#697772]">Websites, Apps, Google & Social Media</p>
+              <p className="mt-4 text-center text-xs text-[#697772]">Websites, Apps, Google und soziale Medien</p>
             </div>
           </div>
         </div>
       )}
     </header>
+    </Translate>
   );
 };
 

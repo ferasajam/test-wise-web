@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo, { getCanonicalUrl, getOrganizationStructuredData } from "@/components/Seo";
+import { Translate } from "@/lib/i18n";
 
 const principles = [
   ["Erst zuhören, dann planen", "Wir möchten Ihr Geschäft, Ihre Kunden und Ihr Ziel verstehen, bevor wir eine Lösung vorschlagen."],
@@ -20,6 +21,7 @@ const AboutEditorial = () => (
         { "@context": "https://schema.org", "@type": "AboutPage", name: "Über Quality1st", url: getCanonicalUrl("/about"), inLanguage: "de-DE", about: { "@type": "Organization", name: "Quality1st" } },
       ]}
     />
+    <Translate>
     <div className="bg-[#f5f6f3] text-[#172522]">
       <section className="border-b border-[#d9ded9] bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
@@ -92,6 +94,7 @@ const AboutEditorial = () => (
         </div>
       </section>
     </div>
+    </Translate>
   </>
 );
 

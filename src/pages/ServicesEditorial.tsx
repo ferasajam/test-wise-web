@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo, { getOrganizationStructuredData } from "@/components/Seo";
 import { services } from "@/lib/serviceCatalog";
+import { Translate } from "@/lib/i18n";
 
 const primaryServiceOrder = [
   "websites-webshops",
@@ -41,6 +42,7 @@ const ServicesEditorial = () => (
         },
       ]}
     />
+    <Translate>
     <div className="bg-[#f5f6f3] text-[#172522]">
       <section className="border-b border-[#d9ded9] bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -111,6 +113,7 @@ const ServicesEditorial = () => (
         </div>
       </section>
     </div>
+    </Translate>
   </>
 );
 

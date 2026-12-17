@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Seo, { getCanonicalUrl, getOrganizationStructuredData } from "@/components/Seo";
 import { services } from "@/lib/serviceCatalog";
+import { Translate } from "@/lib/i18n";
 
 const ServiceDetail = () => {
   const { slug } = useParams();
@@ -48,6 +49,7 @@ const ServiceDetail = () => {
           },
         ]}
       />
+      <Translate>
       <div className="bg-[#f5f6f3] text-[#172522]">
         <section className="border-b border-[#d9ded9] bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -154,6 +156,7 @@ const ServiceDetail = () => {
           ))}
         </nav>
       </div>
+      </Translate>
     </>
   );
 };

@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo, { getCanonicalUrl, getOrganizationStructuredData } from "@/components/Seo";
+import { Translate } from "@/lib/i18n";
 
 const projects = [
   {
@@ -29,6 +30,7 @@ const ProjectsEditorial = () => (
         { "@context": "https://schema.org", "@type": "CollectionPage", name: "Projekte | Quality1st", url: getCanonicalUrl("/projects"), inLanguage: "de-DE", hasPart: projects.map((project) => ({ "@type": "CreativeWork", name: project.name, url: project.url, description: project.description })) },
       ]}
     />
+    <Translate>
     <div className="bg-[#f5f6f3] text-[#172522]">
       <section className="border-b border-[#d9ded9] bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -67,6 +69,7 @@ const ProjectsEditorial = () => (
         </div>
       </section>
     </div>
+    </Translate>
   </>
 );
 

@@ -12,6 +12,7 @@ import Seo, {
   getOrganizationStructuredData,
   getWebsiteStructuredData,
 } from "@/components/Seo";
+import { Translate } from "@/lib/i18n";
 
 const services = [
   {
@@ -118,6 +119,7 @@ const HomeEditorial = () => (
       ]}
     />
 
+    <Translate>
     <div className="bg-[#f5f6f3] text-[#172522]">
       <section className="border-b border-[#d9ded9]">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-16">
@@ -282,6 +284,7 @@ const HomeEditorial = () => (
         </div>
       </section>
     </div>
+    </Translate>
   </>
 );
 

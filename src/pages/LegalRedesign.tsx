@@ -2,15 +2,20 @@ import { type ReactNode } from "react";
 import { ArrowRight, FileText, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import Seo, { getCanonicalUrl, getOrganizationStructuredData } from "@/components/Seo";
+import { Translate, useLanguage } from "@/lib/i18n";
 
-const LegalSection = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="border-b border-[#d9ded9] py-7 last:border-b-0 sm:py-8">
-    <h2 className="font-display text-xl font-semibold text-[#172522] sm:text-2xl">{title}</h2>
-    <div className="mt-4 space-y-4 text-sm leading-7 text-[#53645d]">{children}</div>
-  </section>
-);
+const LegalSection = ({ title, children }: { title: string; children: ReactNode }) => {
+  const { t } = useLanguage();
+  return (
+    <section className="border-b border-[#d9ded9] py-7 last:border-b-0 sm:py-8">
+      <h2 className="font-display text-xl font-semibold text-[#172522] sm:text-2xl">{t(title)}</h2>
+      <div className="mt-4 space-y-4 text-sm leading-7 text-[#53645d]">{children}</div>
+    </section>
+  );
+};
 
 const Imprint = () => (
+  <Translate>
   <>
     <LegalSection title="Angaben gemäß § 5 TMG">
       <p>Quality1st<br />Feras Ajam<br />Corrensstr. 88<br />48149 Münster<br />Deutschland</p>
@@ -38,9 +43,11 @@ const Imprint = () => (
       </div>
     </LegalSection>
   </>
+  </Translate>
 );
 
 const PrivacyPolicy = () => (
+  <Translate>
   <>
     <LegalSection title="1. Datenschutz auf einen Blick">
       <div>
@@ -84,10 +91,14 @@ const PrivacyPolicy = () => (
         <p className="mt-2">Unser Provider erhebt und speichert automatisch Informationen in Server-Log-Dateien. Dazu zählen: Browsertyp/-version, Betriebssystem, Referrer, Hostname, Uhrzeit der Anfrage und IP-Adresse.</p>
       </div>
     </LegalSection>
-    <LegalSection title="5. Ihre Rechte">
+    <LegalSection title="5. Sprachwahl nach Region">
+      <p>Bei einem ersten Besuch kann die Website über den Hosting- oder CDN-Dienst einen Ländercode ermitteln, um eine passende Sprache vorzuschlagen. Dafür wird kein separater Geolokalisierungsanbieter eingesetzt. Die Sprachauswahl wird in Ihrem Browser gespeichert und bei einem erneuten Besuch nicht durch eine neue Standortabfrage ersetzt. Wenn kein Ländercode verfügbar ist, wird Englisch verwendet.</p>
+    </LegalSection>
+    <LegalSection title="6. Ihre Rechte">
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer personenbezogenen Daten. Wenden Sie sich dazu an die im Impressum genannte Adresse.</p>
     </LegalSection>
   </>
+  </Translate>
 );
 
 const LegalRedesign = () => {
@@ -111,6 +122,7 @@ const LegalRedesign = () => {
         ]}
       />
 
+      <Translate>
       <div className="bg-[#f5f6f3] text-[#172522]">
         <section className="border-b border-[#d9ded9] bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
@@ -134,6 +146,7 @@ const LegalRedesign = () => {
           </article>
         </section>
       </div>
+      </Translate>
     </>
   );
 };
