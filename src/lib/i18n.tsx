@@ -1,4 +1,4 @@
-import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { Children, cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { localizationMessages } from "@/lib/localizationMessages";
 
@@ -179,7 +179,7 @@ export const useLanguage = (): LanguageContextValue => {
 
 const translateNode = (node: ReactNode, language: Language): ReactNode => {
   if (typeof node === "string") return translateText(node, language);
-  if (Array.isArray(node)) return node.map((child) => translateNode(child, language));
+  if (Array.isArray(node)) return Children.map(node, (child) => translateNode(child, language));
   if (!isValidElement(node)) return node;
 
   const element = node as ReactElement<{ children?: ReactNode; [key: string]: unknown }>;
